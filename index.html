@@ -65,6 +65,27 @@ button.s{background:#7cf}
 #menu{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;box-sizing:border-box;padding:max(4%,env(safe-area-inset-top,0px)) 4% max(4%,env(safe-area-inset-bottom,0px))}
 #menu>*{flex-shrink:0}#menu>:first-child{margin-top:auto}#menu>:last-child{margin-bottom:auto}
 #logo{width:clamp(72px,13vw,130px);height:auto;aspect-ratio:1;border-radius:16%;box-shadow:0 0 18px #ffffff30,0 4px 14px #0008;pointer-events:none;-webkit-user-drag:none}
+
+#shb{position:absolute;right:calc(16.5% + env(safe-area-inset-right,0px));top:calc(3% + env(safe-area-inset-top,0px));z-index:8;margin:0;padding:.15em .5em;font-size:clamp(12px,2vw,22px);background:#0008;color:#fff;border:2px solid #fc3;display:none}
+#shop{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#020f1cd9;padding:3%;box-sizing:border-box}
+#shop .box{width:min(520px,100%);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:linear-gradient(#0b2b44,#06182a);border:2px solid #7cf;border-radius:16px;padding:14px;box-sizing:border-box;box-shadow:0 0 24px #0cf5;font-size:clamp(12px,1.7vw,17px)}
+#shop .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+#shop .hd h2{margin:0;font-size:1.4em}
+#shc{font-weight:800;background:#fc3;color:#4a2a00;border-radius:999px;padding:2px 14px}
+#shm{min-height:1.2em;margin:0 0 6px;font-weight:700;color:#6f6}
+#shv{border:2px solid #1d4b66;border-radius:12px;padding:8px 10px;margin:0 0 6px}
+#shv .vr{display:flex;gap:6px;margin-top:6px}
+#shv input{flex:1;min-width:0;font:inherit;font-weight:700;padding:.5em;border-radius:8px;border:2px solid #1d4b66;background:#031422;color:#fff;user-select:text;-webkit-user-select:text}
+#shv .vr button{margin:0}
+#vs{font-size:.85em;font-weight:700;margin-top:4px;min-height:1.1em}
+#vw{display:block;text-align:center;text-decoration:none;margin-top:6px;padding:.6em;border-radius:10px;font-weight:800;background:#25d366;color:#07240f}
+#shop .it{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #1d4b66}
+#shop .ic{font-size:1.9em;width:1.6em;text-align:center}
+#shop .tx{flex:1;line-height:1.15;min-width:0}#shop .tx b{display:block}#shop .tx small{display:block;opacity:.75}
+#shop .tx small.why{color:#f77;opacity:1;font-weight:700}
+#shop .it button{min-width:6.5em;white-space:nowrap;margin:0}
+#shop button:disabled{opacity:.45}
+#shx{width:100%;margin:10px 0 0}
 </style></head><body>
 <div id="w"><canvas id="c"></canvas><div id="fx"></div><div id="hit"></div>
 <div id="top" class="hud"></div><div id="q" class="hud"></div><div id="msg" class="hud"></div>
@@ -84,6 +105,10 @@ button.s{background:#7cf}
 <div>Angkat <b>tangan kanan</b> ke samping → belok kiri · <b>tangan kiri</b> → belok kanan · <b>kedua tangan</b> → NITRO 🔥<br>Tangan di <b>sudut kanan atas</b> kotak kamera = <b>naik</b> (ke permukaan), di <b>sudut kiri bawah</b> = <b>turun</b> (makin dalam). Kotak jawaban punya kedalaman acak.<br>Setiap 20 detik muncul pertanyaan: tabrak kotak jawaban yang benar!<br>🪙 Ambil koin sepanjang lintasan: 50 koin = +1 nyawa otomatis. ⚠️ Menabrak karang/bangkai kapal/reruntuhan = -1 nyawa (lengkungan batu: lewati di atas atau di bawahnya).<br>🌊 Kapal selam meluncur dari pangkalan dasar laut, lalu menyelam melewati 4 zona: Terumbu Karang, Hutan Kelp, Palung Laut Dalam, dan Dasar Laut (bangkai kapal &amp; reruntuhan) dengan suara lingkungan. 🔊 M = mute · 🎥 C = ganti sudut kamera (Wide / Long Wide / Normal / Atas).<br>👾 <b>BOS FINAL:</b> setelah semua soal selesai, kapal selam bos menyerang! Sejajarkan kapal selam dengan bos sampai <b>radar</b> (kiri) menampilkan <b>LOCK</b> → tembakan terarah otomatis & torpedo mengejar target.<br>🔫 <b>Tembak</b> = tombol layar / tangan di <b>sudut kiri atas</b> kotak kamera / tombol F atau Z · 🚀 <b>Torpedo</b> = tombol layar / tangan di <b>sudut kanan bawah</b> kotak kamera / tombol X atau V.<br><small>🎯 Kalibrasi: tempelkan warna/benda (mis. kertas putih) ke kotak kuning, lalu sensor hanya bereaksi pada warna itu.<br>Pakai kamera di ruangan terang, berdiri agak jauh agar lengan terlihat di sisi kiri & kanan layar. Cadangan: panah (atas/bawah/kiri/kanan) atau tombol ← → dan Spasi.</small></div>
 <div id="mw" style="display:none">📚 Pilih materi: <select id="ms" style="font:inherit;padding:.4em .6em;border-radius:8px;max-width:80vw"></select></div>
 <div><button id="b1">📷 Mulai dengan Kamera</button><button id="b2" class="s">⌨️ Mulai Tanpa Kamera</button></div><small style="opacity:.55">versi 5 · kapal selam + dunia bawah laut</small><div id="err"></div></div></div>
+<button id="shb" title="Toko (tombol B)">🛒</button>
+<div id="shop"><div class="box"><div class="hd"><h2>🛒 Toko Kapal Selam</h2><span id="shc"></span></div><p id="shm"></p>
+<div id="shv"><b>🎟️ Kode Voucher</b><div class="vr"><input id="vk" placeholder="Masukkan kode voucher" autocomplete="off" maxlength="60"><button id="vb">Tukar</button></div><div id="vs"></div><a id="vw" target="_blank" rel="noopener">💬 Beli Voucher via WhatsApp</a></div>
+<div id="shl"></div><button id="shx" class="s">Tutup &amp; lanjut menyelam</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),W=$('w');
@@ -374,6 +399,7 @@ if(lt>8.5){fa+=dt;if(fa>.3){fa=0;burst()}confetti();confetti()}
 if(lt>9&&!ws){ws=1;for(let k=0;k<6;k++)burst();$('wsc').textContent='Skor: '+(score+bb)+' / '+(TOT()*10+50)+' · 🏆 Bos dikalahkan!';$('wstar').textContent='★'.repeat(Math.max(lives,0))+'☆'.repeat(Math.max(3-lives,0));$('win').style.display='flex'}}
 $('wb').onclick=()=>{$('win').style.display='none';st='over';$('menu').style.display='flex';$('menu').querySelector('h1').textContent='Main Lagi?'};
 // state
+const SHP={c:0,vb:0,shield:0,mag:0,turbo:0};let SHOPOPEN=0;
 let TH=.08,cal=null,calBox=false,nIn=false,PY=2.5,vy=0,vIn=0,su=0,sd=0,bq=null,bt=0,st='menu',score=0,lives=5,tq=0,used=[],nitro=false,dirIn=0,keys={},camOn=false,vel=0,last=0,spd=40;
 // ===== KOIN, TABRAKAN & EFEK DRAMATIS =====
 const MAXL=5,cYl=new THREE.Color(0xffd23a),cOr=new THREE.Color(0xff7a1a),cRd=new THREE.Color(0xe02a1a),cGy=new THREE.Color(0x555555),cPk=new THREE.Color(0xff6a9a);
@@ -451,7 +477,7 @@ $('b1').onclick=()=>go(true);$('b2').onclick=()=>go(false);
 const ptr={l:0,r:0,n:0,u:0,d:0};[['bl','l'],['br','r'],['bn','n'],['bu','u'],['bd','d']].forEach(([id,k])=>{const e=$(id),s=v=>ev=>{ev.preventDefault();ptr[k]=v;e.classList.toggle('on',!!v)};e.onpointerdown=s(1);e.oncontextmenu=ev=>ev.preventDefault();['pointerup','pointerleave','pointercancel'].forEach(n=>e.addEventListener(n,s(0)))});
 $('bc').onclick=calib;$('br0').onclick=()=>{cal=null;flash('Kembali ke deteksi kulit','#fff')};$('sn').oninput=e=>TH=.14-e.target.value*.012;
 const kk=e=>e.key.length>1?e.key:e.key.toLowerCase(),gk=e=>[' ','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key);
-addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if((e.key==='m'||e.key==='M')&&!e.repeat)toggleMute();if((e.key==='c'||e.key==='C')&&!e.repeat)cycCam();if(gk(e))e.preventDefault();keys[kk(e)]=1});addEventListener('keyup',e=>{if(e.target.tagName==='SELECT')return;if(gk(e))e.preventDefault();keys[kk(e)]=0});
+addEventListener('keydown',e=>{if(/^(SELECT|INPUT)$/.test(e.target.tagName))return;if((e.key==='m'||e.key==='M')&&!e.repeat)toggleMute();if((e.key==='c'||e.key==='C')&&!e.repeat)cycCam();if(gk(e))e.preventDefault();keys[kk(e)]=1});addEventListener('keyup',e=>{if(/^(SELECT|INPUT)$/.test(e.target.tagName))return;if(gk(e))e.preventDefault();keys[kk(e)]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;ptr.l=ptr.r=ptr.n=ptr.u=ptr.d=0});
 // ===== BOS FINAL: pesawat bos + radar pengunci target + tembakan & missile =====
 const BHP=70,LKX=6.5,LKY=4.5,MAXM=4,FR=[33,19,14,6],MSZ=[113,64,14,6];
@@ -499,7 +525,7 @@ bF.onpointerdown=ev=>{ev.preventDefault();wbF=1;bF.classList.add('on')};
 bM.onpointerdown=ev=>{ev.preventDefault();pendM=1;bM.classList.add('on')};
 ['pointerup','pointerleave','pointercancel'].forEach(n=>bM.addEventListener(n,()=>bM.classList.remove('on')));
 bF.oncontextmenu=bM.oncontextmenu=ev=>ev.preventDefault()}
-addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.repeat)return;if(e.key==='x'||e.key==='X'||e.key==='v'||e.key==='V')pendM=1});
+addEventListener('keydown',e=>{if(/^(SELECT|INPUT)$/.test(e.target.tagName)||e.repeat)return;if(e.key==='x'||e.key==='X'||e.key==='v'||e.key==='V')pendM=1});
 addEventListener('blur',()=>{wbF=0});
 
 // --- sensor kamera: tangan di sudut kiri atas = tembak, sudut kanan bawah = missile ---
@@ -594,10 +620,10 @@ c.fillStyle='#0f8';c.font='bold 10px monospace';c.fillText('ALT',229,11);const y
 if(live){c.fillStyle='#f33';c.fillRect(219,yOf(b.position.y)-2.5,20,5)}}
 
 // loop
-function loop(t){requestAnimationFrame(loop);const raw=Math.min((t-last)/1000,.05);last=t;slowT=Math.max(0,slowT-raw);ts=slowT>0?.28:ts+(1-ts)*Math.min(raw*4,1);const dt=raw*ts;
+function loop(t){requestAnimationFrame(loop);if(SHOPOPEN){last=t;return}const raw=Math.min((t-last)/1000,.05);last=t;slowT=Math.max(0,slowT-raw);ts=slowT>0?.28:ts+(1-ts)*Math.min(raw*4,1);const dt=raw*ts;
 if(st==='play'){scan();let d=camOn?dirIn:0,n=camOn&&nIn,v=camOn?vIn:0;if(!d&&!n&&!v){const kr=keys.ArrowRight||keys.d||ptr.r,kl=keys.ArrowLeft||keys.a||ptr.l,kn=keys[' ']||ptr.n;const kd=(kr?1:0)-(kl?1:0);if(kd)d=kd;if(kn)n=true;const ku=keys.ArrowUp||keys.w||ptr.u,kb=keys.ArrowDown||keys.s||ptr.d;v=(ku?1:0)-(kb?1:0);$('bu').classList.toggle('on',!!ku);$('bd').classList.toggle('on',!!kb);$('br').classList.toggle('on',!!kr);$('bl').classList.toggle('on',!!kl);$('bn').classList.toggle('on',!!kn)}
 nitro=n;
-spd+=((nitro?85:40)-spd)*dt*3;vel+=(d*16-vel)*dt*6;vy+=(v*11-vy)*dt*6;PY=Math.max(.3,Math.min(9.5,PY+vy*dt));P.position.x=Math.max(-9,Math.min(9,P.position.x+vel*dt));
+spd+=((nitro?85:40)-spd)*dt*3;vel+=(d*16*(SHP.turbo?1.25:1)-vel)*dt*6;vy+=(v*11-vy)*dt*6;PY=Math.max(.3,Math.min(9.5,PY+vy*dt));P.position.x=Math.max(-9,Math.min(9,P.position.x+vel*dt));
 P.rotation.z+=spinZ*dt;spinZ*=Math.max(0,1-dt*2.2);P.rotation.z=((P.rotation.z+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;P.rotation.z+=(-vel*.05-P.rotation.z)*(spinZ>1?0:dt*6);P.rotation.x+=(vy*.03-P.rotation.x)*dt*6;P.position.y=PY+Math.sin(t/500)*.15;const cm=CAMS[camI];C.fov+=((nitro?cm.fov+10:cm.fov)-C.fov)*dt*4;C.updateProjectionMatrix();C.position.x+=(P.position.x*.5-C.position.x)*dt*4;C.position.y+=(cm.y+(PY-2.5)*.6-C.position.y)*dt*4;C.position.z+=(cm.z-C.position.z)*dt*4;C.lookAt(C.position.x*.6,2.5+(PY-2.5)*.4,-60);
 fl.visible=nitro;fl.scale.y=.8+Math.random()*.5;prop.rotation.z+=dt*60;
 if(bq){bt-=dt;$('mc').textContent=Math.ceil(Math.max(bt,0));$('mt').firstElementChild.style.width=Math.max(bt,0)/15*100+'%';$('hg').textContent=String(Math.round((360+P.position.x*3)%360)).padStart(3,'0');$('alt').textContent=Math.round((SURF-PY)*3+[0,25,90,40][Math.max(bio,0)]);$('sp').textContent=Math.round(spd*5);if(bt<=0)endBrief()}else if(bossOn){bossStep(dt,t)}else if(!cur){tq+=dt;$('bar').style.width=(tq/20*100)+'%';if(tq>=20){let i;do{i=Math.floor(Math.random()*QB.length)}while(used.includes(i)&&used.length<QB.length);used.push(i);brief(QB[i])}}
@@ -814,4 +840,58 @@ function rise(){if(SUR)SUR.rise();else land()}
 function riseOff(){if(SUR)SUR.off()}
 requestAnimationFrame(loop);
 initMateri();
-</script></body></html>
+</script>
+<script>
+/* ===== TOKO & VOUCHER (koin dari jawaban benar + koin lintasan) ===== */
+(function(){
+const VAPI="https://script.google.com/macros/s/AKfycbzzY1HxRwPx5KVOCNCBXhCIGZvDGMXUk49r5pwdvO6OXJYQbdd_Q1WtlL7GwwmAasqN/exec",WA="6285150789752",VKEY='kapalselam_vb';
+const fmtN=n=>Number(n).toLocaleString('id-ID'),$sh=$('shop'),$shb=$('shb');let VBUSY=0;
+try{SHP.vb=Math.max(0,Math.floor(+localStorage.getItem(VKEY)||0))}catch(e){SHP.vb=0}
+SHP.c=SHP.vb; /* saldo dari voucher tetap ada saat game diulang */
+const saveVb=()=>{try{localStorage.setItem(VKEY,String(SHP.vb))}catch(e){}};
+const spend=p=>{const earned=SHP.c-SHP.vb;if(p>earned)SHP.vb-=p-earned;SHP.c-=p;saveVb()};
+const inPlay=()=>st==='play'&&!bq;
+const ITEMS=[
+ {ic:'❤️',n:'Nyawa +1',d:'Tambah 1 nyawa (maksimal '+MAXL+').',p:8000,ok:()=>lives>=MAXL?'Nyawa sudah penuh':'',buy:()=>{lives=Math.min(MAXL,lives+1);sfx.life()}},
+ {ic:'🛡️',n:'Perisai Lambung',d:'Menahan 1 tabrakan (karang/bangkai kapal) atau tembakan bos. Maksimal 3.',p:5000,ok:()=>SHP.shield>=3?'Sudah 3 perisai':'',buy:()=>{SHP.shield++}},
+ {ic:'🚀',n:'Torpedo +2',d:'Tambah 2 torpedo untuk melawan bos (maksimal 8).',p:3000,ok:()=>bossOn!==1?'Hanya saat melawan bos':ammo>=8?'Torpedo sudah penuh':'',buy:()=>{ammo=Math.min(8,ammo+2)}},
+ {ic:'🧲',n:'Magnet Koin',d:'Koin lintasan tertarik ke kapal selam selama 25 detik.',p:3000,ok:()=>bossOn?'Tidak ada koin saat bos':SHP.mag>0?'Magnet masih aktif':'',buy:()=>{SHP.mag=25}},
+ {ic:'⚙️',n:'Baling-baling Turbo',d:'Belok kiri/kanan 25% lebih gesit (permanen).',p:8000,ok:()=>SHP.turbo?'Sudah dimiliki':'',buy:()=>{SHP.turbo=1}}];
+function waUrl(){return 'https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Halo, saya ingin membeli voucher Deep Sea Quiz Submarine 3D.')}
+async function redeemV(){const k=($('vk').value||'').trim();if(!k||VBUSY)return;VBUSY=1;$('vb').disabled=true;const vs=$('vs');vs.style.color='';vs.textContent='Memeriksa voucher…';
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);let j;try{j=await(await fetch(VAPI+'?action=redeemVoucher&kode='+encodeURIComponent(k),{signal:c.signal})).json()}finally{clearTimeout(t)}
+  const h=Math.max(0,Math.floor(Number(j&&j.harga)||0));
+  if(j&&j.ok&&h>0){SHP.c+=h;SHP.vb+=h;saveVb();$('vk').value='';vs.style.color='#6f6';vs.textContent='✅ Voucher berhasil! +'+fmtN(h)+' koin';sfx.good()}
+  else{vs.style.color='#f77';vs.textContent='❌ '+((j&&j.message)||'Voucher tidak valid');sfx.bad()}
+ }catch(x){vs.style.color='#f77';vs.textContent='❌ Gagal terhubung ke server voucher'}
+ VBUSY=0;$('vb').disabled=false;render()}
+$('vb').onclick=redeemV;$('vk').onkeydown=e=>{if(e.key==='Enter')redeemV()};
+function render(){$('shc').textContent='🪙 '+fmtN(SHP.c);const L=$('shl');L.textContent='';
+ ITEMS.forEach(it=>{const why=it.ok(),r=document.createElement('div'),ic=document.createElement('div'),tx=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),bt=document.createElement('button');
+  r.className='it';ic.className='ic';ic.textContent=it.ic;tx.className='tx';b.textContent=it.n;sm.textContent=it.d;tx.append(b,sm);
+  if(why){const w=document.createElement('small');w.className='why';w.textContent=why;tx.appendChild(w)}
+  bt.textContent='🪙 '+fmtN(it.p);bt.disabled=!!why||SHP.c<it.p;bt.onclick=()=>buy(it);r.append(ic,tx,bt);L.appendChild(r)})}
+function buy(it){if(it.ok()||SHP.c<it.p){sfx.bad();return}spend(it.p);it.buy();sfx.coin();$('shm').textContent='✅ '+it.n+' berhasil dibeli';render()}
+function openShop(){if(SHOPOPEN||!inPlay())return;SHOPOPEN=1;for(const k in keys)keys[k]=0;ptr.l=ptr.r=ptr.n=ptr.u=ptr.d=0;$('shm').textContent='Game dijeda selama toko dibuka';$('vw').href=waUrl();if(!VBUSY)$('vs').textContent='';render();$sh.style.display='flex'}
+function closeShop(){SHOPOPEN=0;$sh.style.display='none'}
+$shb.onclick=openShop;$('shx').onclick=closeShop;
+addEventListener('keydown',e=>{if(/^(SELECT|INPUT)$/.test(e.target.tagName))return;if((e.key==='b'||e.key==='B')&&!e.repeat)SHOPOPEN?closeShop():openShop();else if(e.key==='Escape'&&SHOPOPEN)closeShop()});
+/* ---- koin: +1.000 jawaban benar, +100 tiap koin lintasan ---- */
+const _rv=resolve;resolve=function(h){if(cur&&h===cur.ok)SHP.c+=1000;_rv(h)};
+const _gc=getCoin;getCoin=function(c){SHP.c+=100;_gc(c)};
+/* ---- perisai menahan tabrakan & tembakan bos ---- */
+const cSh=new THREE.Color(0x4fc3ff);
+function absorb(dx){SHP.shield--;inv=2.6;vel+=(dx>=0?1:-1)*8;sfx.touch();flash('🛡️ PERISAI MENAHAN! ('+SHP.shield+' tersisa)','#7cf',1600);flashV=Math.max(flashV,.4);
+ for(let k=0;k<50;k++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),v=5+Math.random()*7;spark(P.position.x,P.position.y,P.position.z,v*Math.sin(b)*Math.cos(a),v*Math.cos(b)+2,v*Math.sin(b)*Math.sin(a),k%2?cSh:cBb,.8)}}
+const _ho=hitObs;hitObs=function(dx){if(SHP.shield>0&&lives>0){absorb(dx);return}_ho(dx)};
+const _hb=hitBoss;hitBoss=function(dx){if(SHP.shield>0&&lives>0){absorb(dx);return}_hb(dx)};
+/* ---- magnet koin ---- */
+const _cs=coinStep;coinStep=function(dt){if(SHP.mag>0){SHP.mag=Math.max(0,SHP.mag-dt);const k=Math.min(1,dt*6);for(const c of COINS){if(!c.visible||c.position.z<-70||c.position.z>5)continue;c.position.x+=(P.position.x-c.position.x)*k;c.position.y+=(PY-c.position.y)*k}}_cs(dt)};
+/* ---- HUD saldo + tombol toko ---- */
+const _hud=hud;hud=function(){_hud();$('top').innerHTML+='<br>💰 '+fmtN(SHP.c)+(SHP.shield?' · 🛡️'+SHP.shield:'')+(SHP.mag>0?' · 🧲'+Math.ceil(SHP.mag):'')+(SHP.turbo?' · ⚙️':'')};
+setInterval(()=>{const on=inPlay()&&!($('win').style.display==='flex');$shb.style.display=on?'block':'none';if(SHOPOPEN&&!inPlay())closeShop()},200);
+/* ---- mulai ulang: item direset, saldo voucher tetap ---- */
+const _rs=reset;reset=function(){SHP.c=SHP.vb;SHP.shield=SHP.mag=SHP.turbo=0;closeShop();_rs.apply(this,arguments)};
+})();
+</script>
+</body></html>
